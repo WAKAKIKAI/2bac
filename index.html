@@ -6,31 +6,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EDF0F4;--ink:#0E1726;--mut:#5F6B7A;--line:#D3D9E1;--card:#F9FAFC;--acc:#2B4EFF;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+:root{--bg:#F2F4F7;--ink:#0E1726;--mut:#667085;--line:#E3E7ED;--acc:#2B4EFF;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font-variant-numeric:tabular-nums}
-main{max-width:620px;margin:0 auto;padding:22px 18px}
-h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+main{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 22px}
+h1,h2,.big,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.03em}
 h1{font-size:32px;line-height:1.08;font-weight:800}
-h2{font-size:21px;font-weight:800;margin:30px 0 8px}
-.big{font-size:96px;line-height:.95;font-weight:800}
+h2{font-size:20px;font-weight:800;margin:26px 0 10px}
+.big{font-size:88px;line-height:.95;font-weight:800}
 .mut{color:var(--mut);font-size:14px}
 a{color:inherit}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:8px 0;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 0 16px}
+.logo{font-size:21px;font-weight:800}.logo b{background:var(--ink);color:#fff;border-radius:7px;padding:1px 8px;margin-right:7px}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:18px;padding:15px;color:#fff;text-decoration:none;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tile .n{font-family:"Bricolage Grotesque";font-size:36px;font-weight:800;line-height:1}
+.ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;font-size:13px}
+.list{background:#fff;border-radius:16px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.ix{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);white-space:nowrap}
+.card{display:block;background:#fff;border-radius:14px;padding:13px 15px;margin:8px 0;text-decoration:none}
 .row{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.bar{height:5px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%}
 button,input,textarea{font:inherit;color:inherit}
-button{border:1px solid var(--ink);background:none;border-radius:6px;padding:6px 13px;cursor:pointer}
-button.on{background:var(--ink);color:var(--bg)}
-input,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 11px}
+button{border:1px solid var(--ink);background:none;border-radius:99px;padding:6px 14px;cursor:pointer}
+button.on{background:var(--ink);color:#fff}
+input,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px}
 textarea{min-height:96px;resize:vertical}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .pip{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid;margin-left:5px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
 nav a{flex:1;text-align:center;padding:9px 0;font-weight:600;font-size:15px;color:var(--mut);text-decoration:none}
 nav a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
-.cl{border-left:4px solid var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <main id="app"></main>
@@ -43,14 +53,15 @@ const S=[
 ["Nombres complexes","Forme algébrique;Forme trigonométrique;Applications géométriques"],
 ["Géométrie dans l’espace","Produit scalaire et produit vectoriel;Droites, plans et sphère"],
 ["Arithmétique et probabilités","Arithmétique dans ℤ;Dénombrement;Probabilités"]]},
-{id:"pc",n:"Physique-Chimie",c:7,k:"#E0551F",u:[
+{id:"phy",n:"Physique",c:4,k:"#E0551F",u:[
 ["Ondes","Ondes mécaniques progressives;Ondes mécaniques progressives périodiques;Propagation d’une onde lumineuse"],
 ["Transformations nucléaires","Décroissance radioactive;Noyaux, masse et énergie"],
 ["Électricité","Dipôle RC;Dipôle RL;Circuit RLC, oscillations libres;Modulation d’amplitude"],
-["Mécanique","Lois de Newton;Chute libre verticale;Mouvements plans;Satellites et planètes;Systèmes oscillants;Aspects énergétiques des oscillations"],
-["Chimie: cinétique","Transformations lentes et rapides;Suivi temporel d’une transformation"],
-["Chimie: équilibres","Équilibre chimique;Transformations acide-base;Dosages acido-basiques"],
-["Chimie: évolution spontanée","Piles;Électrolyse;Estérification et hydrolyse;Contrôle de l’évolution d’un système"]]},
+["Mécanique","Lois de Newton;Chute libre verticale;Mouvements plans;Satellites et planètes;Systèmes oscillants;Aspects énergétiques des oscillations"]]},
+{id:"chi",n:"Chimie",c:3,k:"#0891B2",u:[
+["Cinétique","Transformations lentes et rapides;Suivi temporel d’une transformation"],
+["Équilibres","Équilibre chimique;Transformations acide-base;Dosages acido-basiques"],
+["Évolution spontanée","Piles;Électrolyse;Estérification et hydrolyse;Contrôle de l’évolution d’un système"]]},
 {id:"svt",n:"SVT",c:5,k:"#0E8F5B",u:[
 ["Matière organique et énergie","Respiration et fermentation;Contraction musculaire et énergie;Origine de l’ATP"],
 ["Information génétique","Expression de l’information génétique;Génétique humaine;Génétique des populations"],
@@ -88,13 +99,15 @@ function items(){
  const A=act().sort((a,b)=>b.c-a.c),rev=[];
  A.forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{const d=p(o.id,k+"d"),r=p(o.id,k+"r");
   if(p(o.id,k)==2&&d&&r<3&&dd(today(),d)>=[7,21,45][r])rev.push({o,k,rev:1,m:20})})));
- const q=A.map(s=>s.L.filter(o=>o.i<=(D.at[s.id]??99)).flatMap(o=>["c","e"].filter(k=>p(o.id,k)!=2).map(k=>({o,k,m:mins(o,k)}))));
+ const cu=s=>D.at[s.id]==null?null:s.L[D.at[s.id]].u;
+ const mk=(s,t)=>s.L.filter(o=>o.i<=(D.at[s.id]??99)&&((cu(s)&&o.u==cu(s))?0:1)==t).flatMap(o=>["c","e"].filter(k=>p(o.id,k)!=2).map(k=>({o,k,m:mins(o,k)})));
  const out=[...rev];let t=rev.length*20;
- for(let go=1;go;){go=0;for(const a of q)if(a.length&&(t<D.min||!out.length)){const x=a.shift();out.push(x);t+=x.m;go=1}}
+ for(const tier of [0,1]){const q=A.map(s=>mk(s,tier));
+  for(let go=1;go;){go=0;for(const a of q)if(a.length&&(t<D.min||!out.length)){const x=a.shift();x.t=tier;out.push(x);t+=x.m;go=1}}}
  return out}
 function pace(){let m=0,n=0;act().forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{if(p(o.id,k)!=2){n++;m+=mins(o,k)}})));
  const l=left(),days=l==null?null:Math.max(1,l-30);return{m,n,days,need:days?Math.round(m/days):null}}
-const task=x=>`<div class="card row"><a href="#/l/${x.o.id}" style="flex:1;text-decoration:none"><span class="mut" style="color:${x.o.s.k}">${x.o.s.n}</span><br><span dir="auto">${esc(x.o.n)}</span><br><span class="mut">${x.rev?"Revision, 20 min":KN[x.k]+", "+x.m+" min"}</span></a><button data-act="${x.rev?"rv":"ok"}" data-id="${x.o.id}" data-k="${x.k}">${x.rev?"Revised":"Mastered"}</button></div>`;
+const task=x=>`<div class="card row"><span class="ix" style="background:${x.o.s.k}"></span><a href="#/l/${x.o.id}" style="flex:1;text-decoration:none"><b dir="auto">${esc(x.o.n)}</b><br><span class="mut">${x.o.s.n}, ${x.rev?"revision, 20 min":KN[x.k].toLowerCase()+", "+x.m+" min"}</span></a><span class="tag">${x.rev?"Review":x.t?"Catch-up":"Current"}</span><button data-act="${x.rev?"rv":"ok"}" data-id="${x.o.id}" data-k="${x.k}">Done</button></div>`;
 
 function chart(){
  const mon=d=>{d=new Date(d);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7)};
@@ -108,20 +121,25 @@ function chart(){
  const ty=H-tg/mx*H,line=tg?`<line x1="0" x2="320" y1="${ty}" y2="${ty}" stroke="#0E1726" stroke-dasharray="4 4"/><text x="318" y="${ty-4}" font-size="10" text-anchor="end" fill="#0E1726">needed: ${tg}/week</text>`:"";
  return `<svg viewBox="0 0 320 ${H+22}" width="100%" role="img" aria-label="Sessions mastered per week">${r}${line}</svg><p class="mut">Sessions mastered per week. Set your exam date to see the weekly target.</p>`}
 
+const cls=s=>{const a=D.at[s.id];return a==null?"Set where class is":"Class: "+s.L[a].n};
+const ring=(v,c,z,b)=>{const r=z/2-8,C=2*Math.PI*r,h=z/2;return `<svg width="${z}" height="${z}" viewBox="0 0 ${z} ${z}" style="flex:none"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${b||"#E3E7ED"}" stroke-width="8"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 ${h} ${h})"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="${z/3.8}" fill="currentColor">${v}%</text></svg>`};
 function home(){
- const l=left(),A=act(),it=items().slice(0,3);
- return `<p class="mut" style="margin:0">Days until the exam</p><div class="big n">${l==null?"–":Math.max(l,0)}</div>
- <p class="mut">Exam date <input type="date" data-f="exam" value="${D.exam}" style="width:auto"></p>
- <h2>Readiness ${ready()}%</h2>
- ${A.map(s=>`<a class="card" href="#/s/${s.id}"><div class="row"><b>${s.n}</b><b>${sm(s)}%</b></div><div class="bar"><i style="width:${sm(s)}%;background:${s.k}"></i></div></a>`).join("")||'<p class="mut">All subjects are switched off. Turn some on in Subjects.</p>'}
- <h2>Next up</h2>${it.map(task).join("")||'<p class="mut">Nothing pending. Mark where your class is in each subject to unlock sessions.</p>'}`}
+ const l=left(),A=act(),it=items().slice(0,4);
+ return `<div class="top"><span class="logo"><b>2BAC</b>Prep</span><span class="mut">Sciences Physiques BIOF</span></div>
+ <div class="hero"><div><div style="color:#9AA6BA;font-size:14px">Days until the exam</div><div class="big n">${l==null?"–":Math.max(l,0)}</div><input type="date" data-f="exam" value="${D.exam}" style="width:auto;margin-top:8px;background:#1B2840;border-color:#1B2840;color:#fff"></div>
+ <div style="text-align:center">${ring(ready(),"#7CF0C0",96,"#2A3A57")}<div style="color:#9AA6BA;font-size:13px">Readiness</div></div></div>
+ <h2>Subjects</h2><div class="tiles">${A.map(s=>`<a class="tile" href="#/s/${s.id}" style="background:${s.k}"><b style="font-size:17px">${s.n}</b><span><span class="n">${sm(s)}%</span><span class="ell">${esc(cls(s))}</span></span></a>`).join("")}</div>
+ ${A.length?"":'<p class="mut">All subjects are off. Turn some on in Subjects.</p>'}
+ <h2>Today</h2>${it.map(task).join("")||'<p class="mut">Nothing yet. Tap “Here” on the lesson your class has reached in each subject.</p>'}`}
 
-function subs(){return `<h1>Subjects</h1><p class="mut">Switch off the subjects you’ll study later. They leave your plan and stats until you switch them back on.</p>`+
- S.map(s=>`<div class="card ${D.off[s.id]?"":"cl"}" style="border-left-color:${s.k}"><div class="row"><a href="#/s/${s.id}" style="flex:1;text-decoration:none"><b style="font-size:18px">${s.n}</b><br><span class="mut">${s.L.length} lessons, mastery ${sm(s)}%, coefficient ${s.c}</span></a><button class="${D.off[s.id]?"":"on"}" data-act="tog" data-id="${s.id}">${D.off[s.id]?"Off":"On"}</button></div></div>`).join("")}
+function subs(){return `<div class="top"><h1>Subjects</h1></div><p class="mut" style="margin-top:0">Switch off subjects you’ll study later. They leave your plan and stats.</p><div class="list">`+
+ S.map(s=>`<div class="li" style="opacity:${D.off[s.id]?.5:1}"><a href="#/s/${s.id}" style="flex:1;min-width:0;text-decoration:none;display:flex;align-items:center;gap:12px;color:${s.k}">${ring(sm(s),s.k,54)}<span style="min-width:0;color:var(--ink)"><b style="font-size:17px">${s.n}</b><span class="ell" style="color:var(--mut)">${esc(cls(s))}</span></span></a><button class="${D.off[s.id]?"":"on"}" data-act="tog" data-id="${s.id}">${D.off[s.id]?"Off":"On"}</button></div>`).join("")+"</div>"}
 
 function subj(id){const s=S.find(x=>x.id==id),at=D.at[id];
- return `<p><a href="#/subjects">Subjects</a></p><h1 style="color:${s.k}">${s.n}</h1><p class="mut">Tap “Class is here” on the last lesson your teacher covered. Plans only include lessons up to that point.</p>`+
- s.u.map(u=>`<h2 dir="auto">${esc(u[0])}</h2>`+u.L.map(o=>`<div class="card row ${at==o.i?"cl":""}" style="${at==o.i?"border-left-color:"+s.k:""}"><a href="#/l/${o.id}" style="flex:1;text-decoration:none" dir="auto">${esc(o.n)}<br><span class="mut">${at==o.i?"Class is here":" "}</span></a><span>${pip(o,"c")}${pip(o,"e")}</span><button data-act="at" data-id="${s.id}" data-i="${o.i}" title="Class is here">Here</button></div>`).join("")).join("")}
+ return `<div class="top"><a href="#/subjects" style="text-decoration:none">‹ Subjects</a></div>
+ <div class="hero" style="background:${s.k}"><div style="min-width:0"><h1>${s.n}</h1><div style="opacity:.9;margin-top:4px">${esc(cls(s))}</div></div>${ring(sm(s),"#fff",88,"rgba(255,255,255,.3)")}</div>
+ <p class="mut" style="margin-top:14px">Tap “Here” on the last lesson your teacher covered. The unit you’re in is planned first.</p>`+
+ s.u.map(u=>`<h2 dir="auto">${esc(u[0])}</h2><div class="list">`+u.L.map(o=>`<div class="li" style="${at==o.i?"background:"+s.k+"1A":""}"><span class="ix" style="${at==o.i?"background:"+s.k+";color:#fff":""}">${o.i+1}</span><a href="#/l/${o.id}" style="flex:1;text-decoration:none" dir="auto">${esc(o.n)}${at==o.i?'<br><span class="mut">Class is here</span>':""}</a><span>${pip(o,"c")}${pip(o,"e")}</span><button data-act="at" data-id="${s.id}" data-i="${o.i}">Here</button></div>`).join("")+"</div>").join("")}
 
 let M="c";
 function les(id){const o=S.flatMap(s=>s.L).find(x=>x.id==id),r=g(id),s=o.s;
