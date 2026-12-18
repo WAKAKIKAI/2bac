@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BIOF Prep</title>
+<meta name="theme-color" content="#EDF0F4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF0F4;--ink:#0E1726;--mut:#5F6B7A;--line:#D3D9E1;--card:#F9FAFC;--acc:#2B4EFF;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font-variant-numeric:tabular-nums}
+main{max-width:620px;margin:0 auto;padding:22px 18px}
+h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+h1{font-size:32px;line-height:1.08;font-weight:800}
+h2{font-size:21px;font-weight:800;margin:30px 0 8px}
+.big{font-size:96px;line-height:.95;font-weight:800}
+.mut{color:var(--mut);font-size:14px}
+a{color:inherit}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:8px 0;text-decoration:none}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--ink);background:none;border-radius:6px;padding:6px 13px;cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+input,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 11px}
+textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pip{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid;margin-left:5px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;padding:9px 0;font-weight:600;font-size:15px;color:var(--mut);text-decoration:none}
+nav a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.cl{border-left:4px solid var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<main id="app"></main>
+<nav><a href="#/" data-p="">Home</a><a href="#/plan" data-p="plan">Plan</a><a href="#/subjects" data-p="subjects">Subjects</a><a href="#/progress" data-p="progress">Progress</a></nav>
+<script>
+/* ===== LESSON DATA: edit freely. Format: [unit title, "lesson;lesson;..."] ===== */
+const S=[
+{id:"math",n:"Mathématiques",c:7,k:"#2B4EFF",u:[
+["Analyse","Limites et continuité;Dérivation et étude des fonctions;Suites numériques;Fonction logarithme népérien;Fonction exponentielle;Équations différentielles;Calcul intégral"],
+["Nombres complexes","Forme algébrique;Forme trigonométrique;Applications géométriques"],
+["Géométrie dans l’espace","Produit scalaire et produit vectoriel;Droites, plans et sphère"],
+["Arithmétique et probabilités","Arithmétique dans ℤ;Dénombrement;Probabilités"]]},
+{id:"pc",n:"Physique-Chimie",c:7,k:"#E0551F",u:[
+["Ondes","Ondes mécaniques progressives;Ondes mécaniques progressives périodiques;Propagation d’une onde lumineuse"],
+["Transformations nucléaires","Décroissance radioactive;Noyaux, masse et énergie"],
+["Électricité","Dipôle RC;Dipôle RL;Circuit RLC, oscillations libres;Modulation d’amplitude"],
+["Mécanique","Lois de Newton;Chute libre verticale;Mouvements plans;Satellites et planètes;Systèmes oscillants;Aspects énergétiques des oscillations"],
+["Chimie: cinétique","Transformations lentes et rapides;Suivi temporel d’une transformation"],
+["Chimie: équilibres","Équilibre chimique;Transformations acide-base;Dosages acido-basiques"],
+["Chimie: évolution spontanée","Piles;Électrolyse;Estérification et hydrolyse;Contrôle de l’évolution d’un système"]]},
+{id:"svt",n:"SVT",c:5,k:"#0E8F5B",u:[
+["Matière organique et énergie","Respiration et fermentation;Contraction musculaire et énergie;Origine de l’ATP"],
+["Information génétique","Expression de l’information génétique;Génétique humaine;Génétique des populations"],
+["Géologie","Tectonique des plaques et chaînes de montagnes;Métamorphisme et granitisation"],
+["Environnement","Utilisation des matières organiques et inorganiques;Pollution et déchets"]]},
+{id:"ph",n:"Philosophie",c:2,k:"#8A3FC7",u:[
+["المعرفة","النظرية والتجربة;العقلانية العلمية"],
+["السياسة","الدولة;الحق والعدالة"],
+["الأخلاق","الحرية;السعادة والأخلاق"]]},
+{id:"en",n:"English",c:2,k:"#C28A00",u:[
+["Themes","Gender equality;Science and ethics;Cultural values;Sustainable development"],
+["Skills","Grammar review;Essay writing;Summary writing"]]}
+];
+S.forEach(s=>{s.L=[];s.u.forEach(u=>{u.L=u.l=u[1].split(";").map(n=>{const o={id:s.id+"-"+s.L.length,n,s,u:u[0],i:s.L.length};s.L.push(o);return o})})});
+const ST=["Not started","Learning","Mastered"],KN={c:"Cours",e:"Exercices"};
+let D;try{D=JSON.parse(localStorage.getItem("biof")||"null")}catch(e){}
+D=Object.assign({exam:"",min:120,off:{},at:{},L:{}},D||{});
+const save=()=>{try{localStorage.setItem("biof",JSON.stringify(D))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const g=id=>D.L[id]||(D.L[id]={c:0,e:0,cm:90,em:60,note:"",links:[]});
+const p=(id,k)=>(D.L[id]||{})[k]||0;
+const today=()=>new Date().toISOString().slice(0,10);
+const dd=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
+const left=()=>D.exam?dd(D.exam,today()):null;
+const pct=(n,d)=>d?Math.round(100*n/d):0;
+const act=()=>S.filter(s=>!D.off[s.id]);
+const mast=(s,k)=>s.L.filter(o=>p(o.id,k)==2).length;
+const sm=(s)=>pct(mast(s,"c")+mast(s,"e"),2*s.L.length);
+const ready=()=>{const A=act(),w=A.reduce((a,s)=>a+s.c,0);return w?Math.round(A.reduce((a,s)=>a+s.c*sm(s),0)/w):0};
+const mins=(o,k)=>p(o.id,k+"m")||(k=="c"?90:60);
+const pip=(o,k)=>{const v=p(o.id,k);return `<b class="pip" title="${KN[k]}: ${ST[v]}" style="border-color:${v?o.s.k:"var(--line)"};background:${v==2?o.s.k:"transparent"}"></b>`};
+
+function items(){
+ const A=act().sort((a,b)=>b.c-a.c),rev=[];
+ A.forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{const d=p(o.id,k+"d"),r=p(o.id,k+"r");
+  if(p(o.id,k)==2&&d&&r<3&&dd(today(),d)>=[7,21,45][r])rev.push({o,k,rev:1,m:20})})));
+ const q=A.map(s=>s.L.filter(o=>o.i<=(D.at[s.id]??99)).flatMap(o=>["c","e"].filter(k=>p(o.id,k)!=2).map(k=>({o,k,m:mins(o,k)}))));
+ const out=[...rev];let t=rev.length*20;
+ for(let go=1;go;){go=0;for(const a of q)if(a.length&&(t<D.min||!out.length)){const x=a.shift();out.push(x);t+=x.m;go=1}}
+ return out}
+function pace(){let m=0,n=0;act().forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{if(p(o.id,k)!=2){n++;m+=mins(o,k)}})));
+ const l=left(),days=l==null?null:Math.max(1,l-30);return{m,n,days,need:days?Math.round(m/days):null}}
+const task=x=>`<div class="card row"><a href="#/l/${x.o.id}" style="flex:1;text-decoration:none"><span class="mut" style="color:${x.o.s.k}">${x.o.s.n}</span><br><span dir="auto">${esc(x.o.n)}</span><br><span class="mut">${x.rev?"Revision, 20 min":KN[x.k]+", "+x.m+" min"}</span></a><button data-act="${x.rev?"rv":"ok"}" data-id="${x.o.id}" data-k="${x.k}">${x.rev?"Revised":"Mastered"}</button></div>`;
+
+function chart(){
+ const mon=d=>{d=new Date(d);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7)};
+ const W=8,wk=Array.from({length:W},()=>({})),now=mon(today());
+ S.forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{const d=p(o.id,k+"d");if(!d)return;
+  const i=W-1-Math.round((now-mon(d))/6048e5);if(i>=0&&i<W)wk[i][s.k]=(wk[i][s.k]||0)+1})));
+ const pc=pace(),l=left(),wl=l==null?null:Math.max(1,Math.ceil(Math.max(1,l-30)/7)),tg=wl?Math.ceil(pc.n/wl):0;
+ const tot=wk.map(w=>Object.values(w).reduce((a,b)=>a+b,0)),mx=Math.max(1,tg,...tot),H=110,bw=30;
+ let r="";wk.forEach((w,i)=>{let y=H;Object.entries(w).forEach(([c,n])=>{const h=n/mx*H;y-=h;r+=`<rect x="${i*40+6}" y="${y}" width="${bw}" height="${h-1}" fill="${c}"/>`});
+  r+=`<text x="${i*40+21}" y="${H+16}" font-size="10" text-anchor="middle" fill="#5F6B7A">${i==W-1?"now":"-"+(W-1-i)+"w"}</text>`});
+ const ty=H-tg/mx*H,line=tg?`<line x1="0" x2="320" y1="${ty}" y2="${ty}" stroke="#0E1726" stroke-dasharray="4 4"/><text x="318" y="${ty-4}" font-size="10" text-anchor="end" fill="#0E1726">needed: ${tg}/week</text>`:"";
+ return `<svg viewBox="0 0 320 ${H+22}" width="100%" role="img" aria-label="Sessions mastered per week">${r}${line}</svg><p class="mut">Sessions mastered per week. Set your exam date to see the weekly target.</p>`}
+
+function home(){
+ const l=left(),A=act(),it=items().slice(0,3);
+ return `<p class="mut" style="margin:0">Days until the exam</p><div class="big n">${l==null?"–":Math.max(l,0)}</div>
+ <p class="mut">Exam date <input type="date" data-f="exam" value="${D.exam}" style="width:auto"></p>
+ <h2>Readiness ${ready()}%</h2>
+ ${A.map(s=>`<a class="card" href="#/s/${s.id}"><div class="row"><b>${s.n}</b><b>${sm(s)}%</b></div><div class="bar"><i style="width:${sm(s)}%;background:${s.k}"></i></div></a>`).join("")||'<p class="mut">All subjects are switched off. Turn some on in Subjects.</p>'}
+ <h2>Next up</h2>${it.map(task).join("")||'<p class="mut">Nothing pending. Mark where your class is in each subject to unlock sessions.</p>'}`}
+
+function subs(){return `<h1>Subjects</h1><p class="mut">Switch off the subjects you’ll study later. They leave your plan and stats until you switch them back on.</p>`+
+ S.map(s=>`<div class="card ${D.off[s.id]?"":"cl"}" style="border-left-color:${s.k}"><div class="row"><a href="#/s/${s.id}" style="flex:1;text-decoration:none"><b style="font-size:18px">${s.n}</b><br><span class="mut">${s.L.length} lessons, mastery ${sm(s)}%, coefficient ${s.c}</span></a><button class="${D.off[s.id]?"":"on"}" data-act="tog" data-id="${s.id}">${D.off[s.id]?"Off":"On"}</button></div></div>`).join("")}
+
+function subj(id){const s=S.find(x=>x.id==id),at=D.at[id];
+ return `<p><a href="#/subjects">Subjects</a></p><h1 style="color:${s.k}">${s.n}</h1><p class="mut">Tap “Class is here” on the last lesson your teacher covered. Plans only include lessons up to that point.</p>`+
+ s.u.map(u=>`<h2 dir="auto">${esc(u[0])}</h2>`+u.L.map(o=>`<div class="card row ${at==o.i?"cl":""}" style="${at==o.i?"border-left-color:"+s.k:""}"><a href="#/l/${o.id}" style="flex:1;text-decoration:none" dir="auto">${esc(o.n)}<br><span class="mut">${at==o.i?"Class is here":" "}</span></a><span>${pip(o,"c")}${pip(o,"e")}</span><button data-act="at" data-id="${s.id}" data-i="${o.i}" title="Class is here">Here</button></div>`).join("")).join("")}
+
+let M="c";
+function les(id){const o=S.flatMap(s=>s.L).find(x=>x.id==id),r=g(id),s=o.s;
+ return `<p><a href="#/s/${s.id}">${s.n}</a></p><h1 dir="auto">${esc(o.n)}</h1><p class="mut" dir="auto">${esc(o.u)}</p>
+ <div class="seg">${["c","e"].map(k=>`<button class="${M==k?"on":""}" data-act="mode" data-k="${k}">${KN[k]}</button>`).join("")}</div>
+ <h2>${KN[M]} status</h2><div class="seg">${ST.map((t,v)=>`<button class="${r[M]==v?"on":""}" data-act="st" data-id="${id}" data-v="${v}">${t}</button>`).join("")}</div>
+ <label class="mut">Estimated minutes for ${KN[M].toLowerCase()}</label><input type="number" min="5" step="5" data-f="m" data-id="${id}" value="${r[M+"m"]}">
+ <h2>Note</h2><textarea data-f="note" data-id="${id}" placeholder="Key formulas, mistakes to avoid…">${esc(r.note)}</textarea>
+ <h2>Videos and links</h2>${r.links.map((x,i)=>`<div class="card row"><a href="${esc(x.u)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(x.t||x.u)}</a><button data-act="dl" data-id="${id}" data-i="${i}">Remove</button></div>`).join("")}
+ <input id="lt" placeholder="Label (optional)" style="margin-top:8px"><input id="lu" placeholder="Paste a YouTube link" style="margin:8px 0"><button data-act="al" data-id="${id}">Add link</button>`}
+
+function plan(){const pc=pace(),it=items(),l=left();
+ const st=pc.need==null?"Set your exam date on Home to get your pace.":pc.need<=D.min?`On track. You need about ${pc.need} min a day to finish a month before the exam.`:`Behind. You need about ${pc.need} min a day to finish a month before the exam.`;
+ return `<h1>Plan</h1><p>${st}</p>
+ <label class="mut">Minutes you can study per day</label><input type="number" min="15" step="15" data-f="min" value="${D.min}">
+ <h2>Today</h2>${it.map(task).join("")||'<p class="mut">Nothing to do. Mark where class is in a subject, or switch a subject on.</p>'}
+ <h2>Each week</h2>${chart()}`}
+
+function prog(){
+ const w=act().flatMap(s=>s.u.map(u=>({s,u,v:pct(u.L.filter(o=>p(o.id,"c")==2).length+u.L.filter(o=>p(o.id,"e")==2).length,2*u.L.length)}))).sort((a,b)=>a.v-b.v).slice(0,4);
+ return `<h1>Progress</h1><div class="big n" style="font-size:64px">${ready()}%</div><p class="mut">Readiness, weighted by exam coefficient</p>
+ <h2>By subject</h2>${act().map(s=>`<div class="card"><div class="row"><b>${s.n}</b><b>${sm(s)}%</b></div><span class="mut">Cours ${pct(mast(s,"c"),s.L.length)}%, Exercices ${pct(mast(s,"e"),s.L.length)}%</span><div class="bar"><i style="width:${sm(s)}%;background:${s.k}"></i></div></div>`).join("")}
+ <h2>Weekly</h2>${chart()}
+ <h2>Weakest units</h2>${w.map(x=>`<div class="row card"><span dir="auto">${esc(x.u[0])}<br><span class="mut">${x.s.n}</span></span><b>${x.v}%</b></div>`).join("")}
+ <h2>Your data</h2><p class="mut">Everything is stored on this device. Export a backup before changing phones or clearing your browser.</p>
+ <button data-act="exp">Export backup</button> <button data-act="imp">Import backup</button><input type="file" id="fi" accept=".json" hidden>`}
+
+function R(){const [p0,a]=location.hash.slice(2).split("/");
+ $("#app").innerHTML=p0=="s"?subj(a):p0=="l"?les(a):p0=="subjects"?subs():p0=="plan"?plan():p0=="progress"?prog():home();
+ const cur=p0=="s"||p0=="l"?"subjects":p0||"";document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.p==cur));scrollTo(0,0)}
+function R2(){const y=scrollY;R();scrollTo(0,y)}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const d=b.dataset,a=d.act;
+ if(a=="tog")D.off[d.id]=!D.off[d.id];
+ else if(a=="at")D.at[d.id]=D.at[d.id]==+d.i?undefined:+d.i;
+ else if(a=="mode")M=d.k;
+ else if(a=="st"||a=="ok"){const k=a=="ok"?d.k:M,v=a=="ok"?2:+d.v,o=g(d.id);o[k]=v;o[k+"d"]=v==2?today():"";o[k+"r"]=0}
+ else if(a=="rv"){const o=g(d.id);o[d.k+"r"]=p(d.id,d.k+"r")+1}
+ else if(a=="al"){const u=$("#lu").value.trim();if(!/^https?:\/\//i.test(u)){alert("Paste a full link starting with https://");return}g(d.id).links.push({u,t:$("#lt").value.trim()})}
+ else if(a=="dl")g(d.id).links.splice(+d.i,1);
+ else if(a=="exp"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));l.download="biof-backup-"+today()+".json";l.click();return}
+ else if(a=="imp"){$("#fi").click();return}
+ save();R2()});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id=="fi"&&t.files[0]){const f=new FileReader();f.onload=()=>{try{const o=JSON.parse(f.result);if(typeof o!="object"||!o.L)throw 0;if(!confirm("Replace the data on this device with this backup?"))return;D=Object.assign({exam:"",min:120,off:{},at:{},L:{}},o);save();R()}catch(x){alert("This file isn’t a valid backup.")}};f.readAsText(t.files[0]);return}
+ const f=t.dataset.f;if(!f||f=="note")return;
+ if(f=="exam")D.exam=t.value;else if(f=="min")D.min=Math.max(15,+t.value||120);else if(f=="m")g(t.dataset.id)[M+"m"]=Math.max(5,+t.value||0);
+ save();R2()});
+document.addEventListener("input",e=>{if(e.target.dataset.f=="note"){g(e.target.dataset.id).note=e.target.value;save()}});
+addEventListener("hashchange",R);R();
+</script></body></html>
