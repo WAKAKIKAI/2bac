@@ -2,217 +2,203 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BIOF Prep</title>
-<meta name="theme-color" content="#EDF0F4">
+<meta name="theme-color" content="#F2F4F7">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F4F7;--ink:#0E1726;--mut:#667085;--line:#E3E7ED;--acc:#2B4EFF;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:84px;font-variant-numeric:tabular-nums}
-main{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 22px}
+:root{--bg:#F2F4F7;--ink:#0E1726;--mut:#667085;--line:#E3E7ED;--acc:#2B4EFF;font:16px/1.5 "Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:100px;font-variant-numeric:tabular-nums}
+main{max-width:600px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 20px}
+main.a{animation:in .35s ease both}
 h1,h2,.big,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.03em}
-h1{font-size:32px;line-height:1.08;font-weight:800}
-h2{font-size:20px;font-weight:800;margin:26px 0 10px}
-.big{font-size:88px;line-height:.95;font-weight:800}
+h1{font-size:30px;line-height:1.1;font-weight:800}
+h2{font-size:19px;font-weight:800;margin:28px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
 .mut{color:var(--mut);font-size:14px}
-a{color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;padding:0 0 16px}
-.logo{font-size:21px;font-weight:800}.logo b{background:var(--ink);color:#fff;border-radius:7px;padding:1px 8px;margin-right:7px}
-.hero{background:var(--ink);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{border-radius:18px;padding:15px;color:#fff;text-decoration:none;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.tile .n{font-family:"Bricolage Grotesque";font-size:36px;font-weight:800;line-height:1}
-.ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;font-size:13px}
-.list{background:#fff;border-radius:16px;overflow:hidden}
-.li{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}
-.li:last-child{border:0}
-.ix{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
-.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);white-space:nowrap}
-.card{display:block;background:#fff;border-radius:14px;padding:13px 15px;margin:8px 0;text-decoration:none}
-.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%}
-button,input,textarea,select{font:inherit;color:inherit}
-button{border:1px solid var(--ink);background:none;border-radius:99px;padding:6px 14px;cursor:pointer}
-button.on{background:var(--ink);color:#fff}
-input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px}
-textarea{min-height:96px;resize:vertical}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.pip{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid;margin-left:5px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
-nav a{flex:1;text-align:center;padding:9px 0;font-weight:600;font-size:12px;line-height:1.3;color:var(--mut);text-decoration:none}
-nav a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input{font:inherit;color:inherit;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tile{position:relative;min-height:150px}.tile>*{position:relative}.tile>.wm{position:absolute;right:-12px;bottom:-14px;opacity:.16}nav svg{display:block;margin:0 auto 2px}.chk{width:34px;height:34px;padding:0;border-radius:50%;border-width:2px;flex:none;display:grid;place-items:center}</style></head><body>
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{50%{transform:scale(1.3)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px}
+.logo{font-size:21px;font-weight:800}.logo b{background:var(--ink);color:#fff;border-radius:7px;padding:1px 8px;margin-right:7px}
+.hero{color:#fff;border-radius:26px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;background:radial-gradient(120% 140% at 0 0,#2D4A8A,#0E1726 62%)}
+.hero.k{background:linear-gradient(150deg,var(--k),color-mix(in srgb,var(--k) 65%,#000))}
+.big{font-size:84px;line-height:.95;font-weight:800}
+.lab{color:#B4C0D8;font-size:14px}
+.hero input{width:auto;margin-top:10px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;color-scheme:dark;border-radius:99px;padding:6px 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;border-radius:22px;padding:16px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(150deg,var(--k),color-mix(in srgb,var(--k) 68%,#000));transition:transform .2s}
+.a .tile{animation:in .5s calc(var(--i)*70ms) ease both}
+.tile:active{transform:scale(.96)}
+.tile .wm{position:absolute;right:-14px;bottom:-16px;opacity:.16}
+.tile>*{position:relative}.tile>.wm{position:absolute}
+.tile .n{font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.tile .nm{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:9px}
+.pbar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.card{background:#fff;border-radius:18px;padding:12px 14px;margin:8px 0;display:flex;align-items:center;gap:12px;width:100%}
+.grow{flex:1;min-width:0;text-align:start;display:flex;flex-direction:column}
+.grow b{overflow:hidden;text-overflow:ellipsis}
+.dn{text-decoration:line-through;opacity:.45}
+.tag{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--k) 14%,#fff);color:color-mix(in srgb,var(--k) 80%,#000);white-space:nowrap}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--k);flex:none;display:grid;place-items:center;transition:background .2s}
+.chk.on{background:var(--k);animation:pop .3s}
+.seg{display:flex;gap:3px;flex:none}.seg i{width:14px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}.seg i.f{background:var(--k)}
+.ut{margin:20px 4px 6px;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;transition:all .2s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lvb{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);margin-bottom:8px;background:#fff;transition:all .2s}
+.lvb>span:last-child{display:flex;flex-direction:column}
+.lvb .n{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.lvb.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 9%,#fff)}.lvb.on .n{background:var(--k);color:#fff}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;display:flex;padding:5px;gap:4px;box-shadow:0 8px 30px rgba(14,23,38,.12)}
+nav a{display:flex;gap:8px;align-items:center;padding:9px 20px;border-radius:99px;font-weight:600;font-size:14px;color:var(--mut);transition:all .25s}
+nav a.on{background:var(--ink);color:#fff}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(43,78,255,.4);transition:transform .2s}
+.fab:active{transform:scale(.9) rotate(90deg)}
+#bk{position:fixed;inset:0;background:rgba(14,23,38,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+#sh{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:600px;margin:0 auto}
+.open #bk{opacity:1;pointer-events:auto}.open #sh{transform:none}
+#sh:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;font-size:14px}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:#8FA6FF;font-weight:600}
+.link{color:var(--mut);text-decoration:underline;font-size:14px;margin-right:14px}
+.empty{text-align:center;padding:36px 10px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
 <main id="app"></main>
-<nav><a href="#/" data-p="">Home</a><a href="#/plan" data-p="plan">Plan</a><a href="#/subjects" data-p="subjects">Subjects</a><a href="#/progress" data-p="progress">Progress</a></nav>
+<button class="fab" data-act="pick" aria-label="Add a lesson to your plan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<nav><a href="#/" data-p="">Home</a><a href="#/plan" data-p="plan">Plan</a></nav>
+<div id="toast"></div>
+<div id="ov"><div id="bk"></div><div id="sh" role="dialog" aria-modal="true"></div></div>
+<input type="file" id="fi" accept=".json" hidden>
 <script>
-/* ===== LESSON DATA: edit freely. Format: [unit title, "lesson;lesson;..."] ===== */
+/* ===== SYLLABUS: [id, name, coefficient, colour, [[unit, "lesson;lesson"],...]] ===== */
 const S=[
-{id:"math",n:"Mathématiques",c:7,k:"#2B4EFF",u:[
-["Analyse","Limites et continuité;Dérivation et étude des fonctions;Suites numériques;Fonction logarithme népérien;Fonctions exponentielles;Équations différentielles;Calcul intégral"],
-["Nombres complexes","Nombres complexes (partie 1);Nombres complexes (partie 2)"],
-["Dénombrement et probabilités","Dénombrement;Probabilités"]]},
-{id:"phy",n:"Physique",c:4.7,k:"#E0551F",u:[
-["Ondes","Ondes mécaniques progressives;Ondes mécaniques progressives périodiques;Propagation d’une onde lumineuse"],
-["Transformations nucléaires","Décroissance radioactive;Noyaux, masse et énergie"],
-["Électricité","Dipôle RC;Dipôle RL;Oscillations libres dans un circuit RLC;Modulation d’amplitude"],
-["Mécanique","Lois de Newton;Chute verticale d’un corps solide;Mouvements plans;Mouvement des satellites et des planètes;Systèmes mécaniques oscillants;Aspects énergétiques des oscillations"]]},
-{id:"chi",n:"Chimie",c:2.3,k:"#0891B2",u:[
-["Transformations rapides et lentes","Transformations lentes et rapides;Suivi temporel d’une transformation chimique"],
-["Transformations non totales","État d’équilibre d’un système chimique;Transformations acide-base;Dosages acido-basiques"],
-["Sens d’évolution spontanée","Évolution spontanée: piles;Transformations forcées: électrolyse"],
-["Contrôle de l’évolution","Réactions d’estérification et d’hydrolyse;Contrôle de l’évolution d’un système chimique"]]},
-{id:"svt",n:"SVT",c:5,k:"#0E8F5B",u:[
-["Matière organique et flux d’énergie","Respiration et fermentation;Contraction musculaire;Régénération de l’ATP musculaire"],
-["Information génétique","Reproduction sexuée et brassage des gènes;Transmission des caractères héréditaires;Génétique humaine"],
-["Matières organiques et inorganiques","Utilisation des matières organiques et inorganiques;Pollution et déchets"],
-["Chaînes de montagnes","Chaînes de montagnes et tectonique des plaques;Métamorphisme et granitisation"]]},
-{id:"ph",n:"Philosophie",c:2,k:"#8A3FC7",u:[
-["المعرفة","النظرية والتجربة;العقلانية العلمية"],
-["السياسة","الدولة;الحق والعدالة"],
-["الأخلاق","الحرية;السعادة والأخلاق"]]},
-{id:"en",n:"English",c:2,k:"#C28A00",u:[
-["Themes","Gender equality;Science and ethics;Cultural values;Sustainable development"],
-["Skills","Grammar review;Essay writing;Summary writing"]]}
-];
-S.forEach(s=>{s.L=[];s.u.forEach(u=>{u.L=u.l=u[1].split(";").map(n=>{const o={id:s.id+"-"+s.L.length,n,s,u:u[0],i:s.L.length};s.L.push(o);return o})})});
-const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 3-4M8 16h8"/>',subjects:'<path d="M5 4h13a1 1 0 0 1 1 1v13H6a2 2 0 0 0-2 2V5a1 1 0 0 1 1-1zM4 20a2 2 0 0 0 2 2h13"/>',progress:'<path d="M5 20V10M12 20V4M19 20v-7"/>',math:'<path d="M18 5H6l6 7-6 7h12"/>',phy:'<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',chi:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',svt:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',ph:'<path d="M4 5h16v11H9l-5 4z"/>',en:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ck:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
-const ic=(n,z,c)=>`<svg width="${z||24}" height="${z||24}" viewBox="0 0 24 24" fill="none" stroke="${c||"currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-const lessonOf=id=>S.flatMap(s=>s.L).find(x=>x.id==id);
-const addT=(id,k,day)=>{if(!D.todo.some(t=>t.id==id&&t.k==k&&t.day==day))D.todo.push({id,k,day,done:0})};
-let PD=new Date().toISOString().slice(0,10),PS="";
-const ST=["Not started","Learning","Mastered"],KN={c:"Cours",e:"Exercices"};
-let D;try{D=JSON.parse(localStorage.getItem("biof")||"null")}catch(e){}
-D=Object.assign({exam:"",min:120,off:{},at:{},L:{},todo:[]},D||{});
-const save=()=>{try{localStorage.setItem("biof",JSON.stringify(D))}catch(e){}};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const g=id=>D.L[id]||(D.L[id]={c:0,e:0,cm:90,em:60,note:"",links:[]});
-const p=(id,k)=>(D.L[id]||{})[k]||0;
-const today=()=>new Date().toISOString().slice(0,10);
-const dd=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
-const left=()=>D.exam?dd(D.exam,today()):null;
-const pct=(n,d)=>d?Math.round(100*n/d):0;
-const act=()=>S.filter(s=>!D.off[s.id]);
-const mast=(s,k)=>s.L.filter(o=>p(o.id,k)==2).length;
-const sm=(s)=>pct(mast(s,"c")+mast(s,"e"),2*s.L.length);
-const ready=()=>{const A=act(),w=A.reduce((a,s)=>a+s.c,0);return w?Math.round(A.reduce((a,s)=>a+s.c*sm(s),0)/w):0};
-const mins=(o,k)=>p(o.id,k+"m")||(k=="c"?90:60);
-const pip=(o,k)=>{const v=p(o.id,k);return `<b class="pip" title="${KN[k]}: ${ST[v]}" style="border-color:${v?o.s.k:"var(--line)"};background:${v==2?o.s.k:"transparent"}"></b>`};
+["math","Mathématiques",7,"#2B4EFF",[
+["Semestre 1","Limites et dérivation (rappel);Continuité (partie 1);Continuité (partie 2);Dérivation et étude des fonctions (partie 1);Dérivation et étude des fonctions (partie 2);Limite d’une suite;Fonctions primitives;Fonctions logarithmiques;Nombres complexes (partie 1)"],
+["Semestre 2","Fonctions exponentielles;Nombres complexes (partie 2);Calcul intégral;Équations différentielles;Géométrie dans l’espace : produit scalaire;Géométrie dans l’espace : produit vectoriel;Dénombrement;Probabilités"]]],
+["phy","Physique",4.7,"#E0551F",[
+["Semestre 1","Ondes mécaniques progressives;Ondes mécaniques progressives périodiques;Propagation des ondes lumineuses;Décroissance radioactive;Noyaux, masse et énergie;Dipôle RC;Dipôle RL;Oscillations libres d’un circuit RLC série;Ondes électromagnétiques et modulation d’amplitude"],
+["Semestre 2","Lois de Newton;Chute libre d’un corps solide;Chute verticale avec frottement;Mouvements plans : projectile dans le champ de pesanteur;Mouvements plans : particule chargée dans un champ magnétique;Mouvement des satellites et des planètes;Mouvement de rotation d’un solide autour d’un axe fixe;Oscillateurs mécaniques : pendule élastique;Oscillateurs mécaniques : pendule pesant, simple et de torsion;Aspects énergétiques : pendule élastique;Aspects énergétiques : pendule pesant et de torsion;Atome et mécanique de Newton"]]],
+["chi","Chimie",2.3,"#0891B2",[
+["Semestre 1","Transformations lentes et transformations rapides;Suivi temporel d’une transformation chimique, vitesse de réaction;Transformations chimiques s’effectuant dans les 2 sens;État d’équilibre d’un système chimique;Transformations liées aux réactions acide-base;Dosage acido-basique"],
+["Semestre 2","Évolution spontanée d’un système chimique;Piles et production d’énergie;Transformations forcées (électrolyse);Réactions d’estérification et d’hydrolyse;Contrôle de l’évolution d’un système chimique"]]],
+["svt","SVT",5,"#0E8F5B",[
+["Consommation de la matière organique et flux d’énergie","Consommation de la matière organique et production de l’énergie;Rôle du muscle strié squelettique dans la conversion de l’énergie"],
+["Expression du matériel génétique","Nature de l’information génétique;Expression de l’information génétique"],
+["Reproduction sexuée","Transfert de l’information génétique au cours de la reproduction sexuée;Lois statistiques de la transmission des caractères héréditaires"],
+["Matières organiques et inorganiques","Les ordures ménagères;Les pollutions liées à la consommation des matières énergétiques et à l’utilisation des matières organiques;Les matières radioactives et l’énergie nucléaire;Le contrôle de la qualité et de la salubrité des milieux naturels"],
+["Chaînes de montagnes et tectonique des plaques","Rappel de géologie;Caractéristiques structurales et pétrographiques des chaînes de montagnes récentes;Déformations tectoniques accompagnant la formation des chaînes de montagnes;Le métamorphisme et la tectonique des plaques;La granitisation et le métamorphisme"]]],
+["ph","Philosophie",2,"#8A3FC7",[
+["الوضع البشري · الشخص","تقديم المجزوءة;مدخل إشكالي;الشخص والهوية;الشخص بوصفه قيمة;الشخص بين الضرورة والحرية"],
+["الوضع البشري · الغير","مدخل إشكالي;وجود الغير;معرفة الغير;العلاقة مع الغير"],
+["المعرفة · النظرية والتجربة","تقديم المجزوءة;مدخل إشكالي;التجربة والتجريب;العقلانية العلمية;معايير علمية النظريات العلمية"],
+["المعرفة · الحقيقة","مدخل إشكالي;الرأي والحقيقة;معايير الحقيقة;الحقيقة بوصفها قيمة"],
+["السياسة · الدولة","تقديم المجزوءة;مدخل إشكالي;مشروعية الدولة وغاياتها;طبيعة السلطة السياسية;الدولة بين الحق والعنف"],
+["السياسة · الحق والعدالة","مدخل إشكالي;الحق بين الطبيعي والوضعي;العدالة أساس الحق;العدالة بين المساواة والإنصاف"],
+["الأخلاق · الواجب","تقديم المجزوءة;مدخل إشكالي;الواجب والإكراه;الوعي الأخلاقي;الواجب والمجتمع"],
+["الأخلاق · الحرية","مدخل إشكالي;الحرية والحتمية;الحرية والإرادة;الحرية والقانون"]]],
+["en","English",2,"#A16207",[
+["Functions","Expressing opinions, agreeing and disagreeing;Expressing lack of understanding and asking for clarification;Expressing purpose;Expressing cause and effect;Expressing addition and concession;Defining, apologizing and complaining;Asking for advice, giving advice;Responding to good news / bad news;Expressing certainty / uncertainty;Expressing regret"],
+["Grammar","Gerund or infinitive;Modals;Past perfect;Future simple / perfect;Passive voice;Phrasal verbs;Reported speech;Prefixes and suffixes;Conditional and wish;Relative pronouns"]]]
+].map(([id,n,c,k,u])=>({id,n,c,k,L:[],u}));
+const LM={};
+S.forEach(s=>{s.U=s.u.map(([t,l])=>({t,L:l.split(";").map(n=>{const o={id:s.id+s.L.length,n,s,u:t};s.L.push(o);LM[o.id]=o;return o})}))});
+const LV=["Not started","Understood","Practising","Confident","Exam-ready"],HT=["Nothing done yet","I understand the lesson","Doing basic exercises","Comfortable with medium exercises","Solving exam-level problems"];
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 3-4M8 16h8"/>',math:'<path d="M18 5H6l6 7-6 7h12"/>',phy:'<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',chi:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',svt:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',ph:'<path d="M4 5h16v11H9l-5 4z"/>',en:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ck:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const ic=(n,z=24,c="currentColor")=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const dd=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const dn=d=>d==today()?"Today":d==plus(1)?"Tomorrow":fmt(d);
+let D;try{D=JSON.parse(localStorage.getItem("biof3"))}catch(e){}
+D=Object.assign({exam:"",lv:{},todo:[]},D||{});
+const save=()=>{try{localStorage.setItem("biof3",JSON.stringify(D))}catch(e){toast("Couldn’t save. Export a backup.")}};
+const lv=id=>D.lv[id]||0,pc=s=>Math.round(25*s.L.reduce((a,o)=>a+lv(o.id),0)/s.L.length);
+const ready=()=>{const w=S.reduce((a,s)=>a+s.c,0);return Math.round(S.reduce((a,s)=>a+s.c*pc(s),0)/w)};
+let AN=1;
+const cnt=(v)=>`<span data-n="${v}">${AN?0:v}</span>`;
+const ring=(v,z,c,b)=>{const r=z/2-8,C=2*Math.PI*r;return `<svg width="${z}" height="${z}" viewBox="0 0 ${z} ${z}" style="flex:none"><circle cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="${b}" stroke-width="8"/><circle class="rg" data-d="${C*v/100}" cx="${z/2}" cy="${z/2}" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${AN?0:C*v/100} ${C}" transform="rotate(-90 ${z/2} ${z/2})" style="transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="${z/4}" fill="#fff">${v}%</text></svg>`};
+const bar=v=>`<div class="pbar"><i data-w="${v}" style="width:${AN?0:v}%"></i></div>`;
+const seg=o=>`<span class="seg" style="--k:${o.s.k}" title="${LV[lv(o.id)]}">${[1,2,3,4].map(n=>`<i class="${lv(o.id)>=n?"f":""}"></i>`).join("")}</span>`;
 
-function items(){
- const A=act().sort((a,b)=>b.c-a.c),rev=[];
- A.forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{const d=p(o.id,k+"d"),r=p(o.id,k+"r");
-  if(p(o.id,k)==2&&d&&r<3&&dd(today(),d)>=[7,21,45][r])rev.push({o,k,rev:1,m:20})})));
- const mk=(s,t)=>{const a=D.at[s.id];return s.L.filter(o=>o.i<=(a??99)&&(a==null?t==2:o.i==a?t==0:(o.u==s.L[a].u?t==1:t==2))).sort((x,y)=>y.i-x.i).flatMap(o=>["c","e"].filter(k=>p(o.id,k)!=2).map(k=>({o,k,m:mins(o,k)})))};
- const out=[...rev];let t=rev.length*20;
- for(const tier of [0,1,2]){const q=A.map(s=>mk(s,tier));
-  for(let go=1;go;){go=0;for(const a of q)if(a.length&&(t<D.min||!out.length)){const x=a.shift();x.t=tier;out.push(x);t+=x.m;go=1}}}
- return out}
-function pace(){let m=0,n=0;act().forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{if(p(o.id,k)!=2){n++;m+=mins(o,k)}})));
- const l=left(),days=l==null?null:Math.max(1,l-30);return{m,n,days,need:days?Math.round(m/days):null}}
-const task=x=>`<div class="card row"><span class="ix" style="background:${x.o.s.k}"></span><a href="#/l/${x.o.id}" style="flex:1;text-decoration:none"><b dir="auto">${esc(x.o.n)}</b><br><span class="mut">${x.o.s.n}, ${x.rev?"revision, 20 min":KN[x.k].toLowerCase()+", "+x.m+" min"}</span></a><span class="tag">${x.rev?"Review":["Current","This unit","Catch-up"][x.t]}</span><button data-act="${x.rev?"rv":"ok"}" data-id="${x.o.id}" data-k="${x.k}">Done</button></div>`;
+const row=(t,i)=>{const o=LM[t.id];return `<div class="card" style="--k:${o.s.k}"><button class="chk${t.done?" on":""}" data-act="tg" data-i="${i}" aria-label="${t.done?"Mark as not done":"Mark as done"}">${t.done?ic("ck",16,"#fff"):""}</button><button class="grow" dir="auto" data-act="open" data-id="${o.id}"><b class="${t.done?"dn":""}">${esc(o.n)}</b><span class="mut">${o.s.n} · ${esc(o.u)}</span></button><span class="tag">${LV[lv(o.id)]}</span></div>`};
+const tasks=()=>D.todo.map((t,i)=>[t,i]).filter(([t])=>LM[t.id]);
 
-function chart(){
- const mon=d=>{d=new Date(d);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7)};
- const W=8,wk=Array.from({length:W},()=>({})),now=mon(today());
- S.forEach(s=>s.L.forEach(o=>["c","e"].forEach(k=>{const d=p(o.id,k+"d");if(!d)return;
-  const i=W-1-Math.round((now-mon(d))/6048e5);if(i>=0&&i<W)wk[i][s.k]=(wk[i][s.k]||0)+1})));
- const pc=pace(),l=left(),wl=l==null?null:Math.max(1,Math.ceil(Math.max(1,l-30)/7)),tg=wl?Math.ceil(pc.n/wl):0;
- const tot=wk.map(w=>Object.values(w).reduce((a,b)=>a+b,0)),mx=Math.max(4,tg,...tot),H=120,bw=28;
- let r=`<line x1="0" x2="320" y1="${H}" y2="${H}" stroke="#E3E7ED"/>`;
- wk.forEach((w,i)=>{const x=i*40+6;let y=H;
-  if(!tot[i])r+=`<rect x="${x}" y="${H-4}" width="${bw}" height="4" rx="2" fill="#E3E7ED"/>`;
-  Object.entries(w).forEach(([c,n])=>{const h=n/mx*H;y-=h;r+=`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h-2,3)}" rx="5" fill="${c}"/>`});
-  if(tot[i])r+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" font-size="11" font-weight="600" fill="#0E1726">${tot[i]}</text>`;
-  const d=new Date(now-(W-1-i)*6048e5),cur=i==W-1;
-  r+=`<text x="${x+bw/2}" y="${H+16}" text-anchor="middle" font-size="10" font-weight="${cur?700:400}" fill="${cur?"#0E1726":"#667085"}">${cur?"This wk":d.getUTCDate()+"/"+(d.getUTCMonth()+1)}</text>`});
- if(tg){const ty=H-tg/mx*H;r+=`<line x1="0" x2="320" y1="${ty}" y2="${ty}" stroke="#0E1726" stroke-dasharray="4 4"/><text x="318" y="${ty-5}" text-anchor="end" font-size="10" fill="#0E1726">target ${tg}</text>`}
- return `<div class="card"><div><span class="big" style="font-size:48px">${tot[W-1]}</span> <span class="mut">sessions mastered this week</span></div><svg viewBox="0 0 320 ${H+24}" width="100%" role="img" aria-label="Sessions mastered per week" style="margin-top:10px">${r}</svg><div class="mut">Bars show mastered sessions per week, colored by subject.${tg?" The dashed line is the weekly pace needed to finish a month before the exam.":" Add your exam date on Home to see a weekly target."}</div></div>`}
-
-const cls=s=>{const a=D.at[s.id];return a==null?"Set where class is":"Class: "+s.L[a].n};
-const ring=(v,c,z,b)=>{const r=z/2-8,C=2*Math.PI*r,h=z/2;return `<svg width="${z}" height="${z}" viewBox="0 0 ${z} ${z}" style="flex:none"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${b||"#E3E7ED"}" stroke-width="8"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 ${h} ${h})"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="${z/3.8}" fill="currentColor">${v}%</text></svg>`};
 function home(){
- const l=left(),A=act(),tl=D.todo.map((t,i)=>[t,i]).filter(([t])=>t.day==today()),it=items().slice(0,3);
+ const l=D.exam?Math.max(dd(D.exam,today()),0):null,td=tasks().filter(([t])=>t.day==today()),od=tasks().filter(([t])=>!t.done&&t.day<today()).length,dn_=td.filter(([t])=>t.done).length;
  return `<div class="top"><span class="logo"><b>2BAC</b>Prep</span><span class="mut">Sciences Physiques BIOF</span></div>
- <div class="hero"><div><div style="color:#9AA6BA;font-size:15px">Days until the exam</div><div class="big">${l==null?"–":Math.max(l,0)}</div><input type="date" data-f="exam" value="${D.exam}" style="width:auto;margin-top:8px;background:#1B2840;border-color:#1B2840;color:#fff"></div>
- <div style="text-align:center">${ring(ready(),"#7CF0C0",104,"#2A3A57")}<div style="color:#9AA6BA;font-size:13px">Readiness</div></div></div>
- <h2>Subjects</h2><div class="tiles">${A.map(s=>`<a class="tile" href="#/s/${s.id}" style="background:${s.k}"><span class="wm">${ic(s.id,120,"#fff")}</span><span style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px">${ic(s.id,22,"#fff")}${s.n}</span><span><span class="n" style="font-size:42px">${sm(s)}%</span><span class="ell">${esc(cls(s))}</span></span></a>`).join("")}</div>
- ${A.length?"":'<p class="mut">All subjects are off. Turn some on in Subjects.</p>'}
- <h2>Today</h2>${tl.map(([t,i])=>todoRow(t,i)).join("")||it.map(sug).join("")||'<p class="mut">Nothing planned. Open Plan to pick today’s lessons.</p>'}`}
+ <div class="hero"><div><div class="lab">Days until the exam</div><div class="big">${l==null?"–":cnt(l)}</div><input type="date" data-f="exam" value="${D.exam}" aria-label="Exam date"></div>
+ <div style="text-align:center">${ring(ready(),104,"#7CF0C0","rgba(255,255,255,.15)")}<div class="lab">Ready</div></div></div>
+ <h2>Subjects</h2><div class="tiles">${S.map((s,i)=>`<a class="tile" href="#/s/${s.id}" style="--k:${s.k};--i:${i}"><span class="wm">${ic(s.id,120,"#fff")}</span><span class="nm">${ic(s.id,22,"#fff")}${s.n}</span><span><span class="n">${cnt(pc(s))}%</span>${bar(pc(s))}</span></a>`).join("")}</div>
+ <h2>Today <span class="mut">${td.length?dn_+" of "+td.length+" done":""}</span></h2>
+ ${od?`<a href="#/plan" class="mut" style="display:block;margin-bottom:6px;color:#C2410C">${od} overdue ${od>1?"tasks":"task"} in your plan</a>`:""}
+ ${td.map(([t,i])=>row(t,i)).join("")||'<div class="empty">Nothing planned for today.<br>Tap + to pick a lesson.</div>'}
+ <p style="margin-top:28px"><button class="link" data-act="exp">Export backup</button><button class="link" data-act="imp">Import backup</button></p>`}
 
-const todoRow=(t,i)=>{const o=lessonOf(t.id);return `<div class="card row"><button class="chk" data-act="td" data-i="${i}" aria-label="Mark done" style="border-color:${o.s.k};background:${t.done?o.s.k:"transparent"}">${t.done?ic("ck",18,"#fff"):""}</button><a href="#/l/${o.id}" style="flex:1;min-width:0;text-decoration:none;${t.done?"opacity:.5":""}"><b dir="auto" style="${t.done?"text-decoration:line-through":""}">${esc(o.n)}</b><br><span class="mut">${o.s.n}, ${KN[t.k].toLowerCase()}</span></a><button data-act="tx" data-i="${i}" aria-label="Remove" style="border:0;padding:6px;color:var(--mut)">${ic("x",18)}</button></div>`};
-const sug=x=>x.rev?task(x):`<div class="card row"><span class="ix" style="background:${x.o.s.k}"></span><span style="flex:1;min-width:0"><b dir="auto">${esc(x.o.n)}</b><br><span class="mut">${x.o.s.n}, ${KN[x.k].toLowerCase()}, ${["current lesson","this unit","catch-up"][x.t]}</span></span><button data-act="sg" data-id="${x.o.id}" data-k="${x.k}">Add</button></div>`;
+function plan(){
+ const T=tasks(),td=today(),od=T.filter(([t])=>!t.done&&t.day<td),fin=T.filter(([t])=>t.done&&t.day<td),days=[...new Set(T.filter(([t])=>t.day>=td).map(([t])=>t.day))].sort();
+ return `<div class="top"><h1>Plan</h1>${fin.length?'<button class="link" data-act="clr" style="margin:0">Clear completed</button>':""}</div>
+ ${od.length?`<h2 style="color:#C2410C">Overdue <button class="link" data-act="mv" style="margin:0">Move all to today</button></h2>`+od.map(([t,i])=>row(t,i)).join(""):""}
+ ${days.map(d=>`<h2>${dn(d)}<span class="mut">${fmt(d)}</span></h2>`+T.filter(([t])=>t.day==d).map(([t,i])=>row(t,i)).join("")).join("")}
+ ${fin.length?`<h2>Completed</h2>`+fin.map(([t,i])=>row(t,i)).join(""):""}
+ ${T.length?"":'<div class="empty">Your plan is empty.<br>Tap + and choose the lesson you want to finish, and when.</div>'}`}
 
-function subs(){return `<div class="top"><h1>Subjects</h1></div><p class="mut" style="margin-top:0">Switch off subjects you’ll study later. They leave your plan and stats.</p><div class="list">`+
- S.map(s=>`<div class="li" style="opacity:${D.off[s.id]?.5:1};padding:14px 15px"><a href="#/s/${s.id}" style="flex:1;min-width:0;text-decoration:none;display:flex;align-items:center;gap:13px"><span style="width:52px;height:52px;border-radius:16px;background:${s.k};display:grid;place-items:center;flex:none">${ic(s.id,28,"#fff")}</span><span style="min-width:0"><b style="font-size:18px">${s.n}</b><span class="ell" style="color:var(--mut)">${esc(cls(s))}</span><span class="mut">${sm(s)}% mastered</span></span></a><button class="${D.off[s.id]?"":"on"}" data-act="tog" data-id="${s.id}">${D.off[s.id]?"Off":"On"}</button></div>`).join("")+"</div>"}
+function subj(id){const s=S.find(x=>x.id==id);if(!s)return home();const st=s.L.filter(o=>lv(o.id)>0).length;
+ return `<div class="top"><a href="#/" class="mut">‹ Home</a></div>
+ <div class="hero k" style="--k:${s.k}"><div><h1>${s.n}</h1><div class="lab" style="color:rgba(255,255,255,.8)">${st} of ${s.L.length} lessons started</div></div>${ring(pc(s),92,"#fff","rgba(255,255,255,.3)")}</div>
+ <p class="mut">Tap a lesson to set how far you’ve got, or to plan it.</p>`+
+ s.U.map(u=>`<div class="ut" dir="auto">${esc(u.t)}</div>`+u.L.map(o=>`<button class="card" dir="auto" data-act="open" data-id="${o.id}" style="--k:${s.k}"><span class="grow"><b>${esc(o.n)}</b><span class="mut">${LV[lv(o.id)]}</span></span>${seg(o)}</button>`).join("")).join("")}
 
-function subj(id){const s=S.find(x=>x.id==id),at=D.at[id];
- return `<div class="top"><a href="#/subjects" style="text-decoration:none">‹ Subjects</a></div>
- <div class="hero" style="background:${s.k}"><div style="min-width:0"><h1>${s.n}</h1><div style="opacity:.9;margin-top:4px">${esc(cls(s))}</div></div>${ring(sm(s),"#fff",88,"rgba(255,255,255,.3)")}</div>
- <p class="mut" style="margin-top:14px">Tap “Here” on the last lesson your teacher covered. The unit you’re in is planned first.</p>`+
- s.u.map(u=>`<h2 dir="auto">${esc(u[0])}</h2><div class="list">`+u.L.map(o=>`<div class="li" style="${at==o.i?"background:"+s.k+"1A":""}"><span class="ix" style="${at==o.i?"background:"+s.k+";color:#fff":""}">${o.i+1}</span><a href="#/l/${o.id}" style="flex:1;text-decoration:none" dir="auto">${esc(o.n)}${at==o.i?'<br><span class="mut">Class is here</span>':""}</a><span>${pip(o,"c")}${pip(o,"e")}</span><button data-act="at" data-id="${s.id}" data-i="${o.i}">Here</button></div>`).join("")+"</div>").join("")}
+function R(anim=1){AN=anim;const [p,a]=location.hash.slice(2).split("/");
+ $("#app").className=anim?"a":"";$("#app").innerHTML=p=="s"?subj(a):p=="plan"?plan():home();
+ document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.p==(p=="plan"?"plan":p=="s"?"x":"")));
+ if(anim){scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll(".rg").forEach(c=>c.setAttribute("stroke-dasharray",c.dataset.d+" 999"));document.querySelectorAll(".pbar i").forEach(i=>i.style.width=i.dataset.w+"%")}));
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};rm?e.textContent=n:requestAnimationFrame(f)})}
+ else document.querySelectorAll(".rg").forEach(c=>c.setAttribute("stroke-dasharray",c.dataset.d+" 999"))}
+const R2=()=>{const y=scrollY;R(0);scrollTo(0,y)};
 
-let M="c";
-function les(id){const o=S.flatMap(s=>s.L).find(x=>x.id==id),r=g(id),s=o.s;
- return `<p><a href="#/s/${s.id}">${s.n}</a></p><h1 dir="auto">${esc(o.n)}</h1><p class="mut" dir="auto">${esc(o.u)}</p>
- <div class="seg">${["c","e"].map(k=>`<button class="${M==k?"on":""}" data-act="mode" data-k="${k}">${KN[k]}</button>`).join("")}</div>
- <h2>${KN[M]} status</h2><div class="seg">${ST.map((t,v)=>`<button class="${r[M]==v?"on":""}" data-act="st" data-id="${id}" data-v="${v}">${t}</button>`).join("")}</div>
- <label class="mut">Estimated minutes for ${KN[M].toLowerCase()}</label><input type="number" min="5" step="5" data-f="m" data-id="${id}" value="${r[M+"m"]}">
- <h2>Plan this</h2><div class="row"><input type="date" id="pdl" value="${today()}" style="flex:1"><button class="on" data-act="lt" data-id="${id}">Add ${KN[M].toLowerCase()} to list</button></div><h2>Note</h2><textarea data-f="note" data-id="${id}" placeholder="Key formulas, mistakes to avoid…">${esc(r.note)}</textarea>
- <h2>Videos and links</h2>${r.links.map((x,i)=>`<div class="card row"><a href="${esc(x.u)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(x.t||x.u)}</a><button data-act="dl" data-id="${id}" data-i="${i}">Remove</button></div>`).join("")}
- <input id="lt" placeholder="Label (optional)" style="margin-top:8px"><input id="lu" placeholder="Paste a YouTube link" style="margin:8px 0"><button data-act="al" data-id="${id}">Add link</button>`}
+/* sheets */
+const openS=h=>{$("#sh").innerHTML=h;$("#ov").className="open"},closeS=()=>$("#ov").className="";
+function lessonSheet(id){const o=LM[id],v=lv(id),has=D.todo.find(t=>t.id==id&&!t.done);
+ return `<div class="mut" dir="auto" style="color:${o.s.k};font-weight:600">${o.s.n} · ${esc(o.u)}</div><h1 dir="auto" style="font-size:24px;margin:2px 0 14px">${esc(o.n)}</h1>
+ ${LV.map((n,i)=>`<button class="lvb${v==i?" on":""}" style="--k:${o.s.k}" data-act="lv" data-id="${id}" data-v="${i}"><span class="n">${v==i&&i?ic("ck",15,"#fff"):i}</span><span><b>${n}</b><span class="mut">${HT[i]}</span></span></button>`).join("")}
+ <h2 style="margin:20px 0 4px;font-size:17px">Plan it</h2>${has?`<p class="mut" style="margin:0">Planned for ${dn(has.day)}. <button class="link" data-act="rmt" data-id="${id}" style="margin:0">Remove</button></p>`:""}
+ <div class="chips">${[["Today",0],["Tomorrow",1],["In 3 days",3],["Next week",7]].map(([n,d])=>`<button class="chip" data-act="plan" data-id="${id}" data-day="${plus(d)}">${n}</button>`).join("")}</div>
+ <input type="date" data-f="pd" data-id="${id}" min="${today()}" aria-label="Pick a date">`}
+let PK={s:S[0].id,q:""};
+function plist(){const q=PK.q.trim().toLowerCase(),src=q?S:[S.find(s=>s.id==PK.s)];
+ return src.map(s=>s.U.map(u=>{const m=u.L.filter(o=>!q||o.n.toLowerCase().includes(q));return m.length?`<div class="ut" dir="auto">${q?s.n+" · ":""}${esc(u.t)}</div>`+m.map(o=>`<button class="card" dir="auto" data-act="open" data-id="${o.id}" style="--k:${s.k}"><span class="grow"><b>${esc(o.n)}</b></span>${seg(o)}</button>`).join(""):""}).join("")).join("")||'<p class="mut">No lesson matches.</p>'}
+const pickSheet=()=>`<h1 style="font-size:24px;margin-bottom:12px">Add to plan</h1><input id="q" placeholder="Search all lessons" value="${esc(PK.q)}" aria-label="Search lessons"><div class="chips">${S.map(s=>`<button class="chip${PK.s==s.id&&!PK.q?" on":""}" data-act="ps" data-id="${s.id}">${s.n}</button>`).join("")}</div><div id="pl">${plist()}</div>`;
+let tt;function toast(m,id){const t=$("#toast");t.innerHTML=esc(m)+(id?`<button data-act="open" data-id="${id}">Set level</button>`:"");t.className="on";clearTimeout(tt);tt=setTimeout(()=>t.className="",4000)}
+const addT=(id,day)=>{if(!D.todo.some(t=>t.id==id&&t.day==day&&!t.done))D.todo.push({id,day,done:0});save();toast("Planned for "+dn(day).toLowerCase());closeS();R2()};
 
-function plan(){const pc=pace(),sid=PS||(act()[0]||S[0]).id,sj=S.find(x=>x.id==sid),dl=D.at[sid]??0;
- const days=Array.from({length:7},(_,i)=>new Date(Date.parse(today())+i*864e5).toISOString().slice(0,10));
- const tl=D.todo.map((t,i)=>[t,i]).filter(([t])=>t.day==PD);
- const st=pc.need==null?"Set your exam date on Home to see your pace.":pc.need<=D.min?`On track. About ${pc.need} min a day finishes everything a month before the exam.`:`Behind. About ${pc.need} min a day is needed to finish a month before the exam.`;
- return `<div class="top"><h1>Plan</h1></div><p class="mut" style="margin:0 0 14px">${st}</p>
- <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px">${days.map(d=>{const n=D.todo.filter(t=>t.day==d).length,dt=new Date(d);return `<button data-act="pd" data-day="${d}" class="${d==PD?"on":""}" style="flex:none;border-radius:18px;min-width:60px;padding:9px 0;line-height:1.25;background:${d==PD?"":"#fff"};border-color:${d==PD?"":"var(--line)"}"><span style="font-size:12px;opacity:.8">${dt.toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"})}</span><br><b style="font-size:21px">${dt.getUTCDate()}</b><br><span style="font-size:9px;letter-spacing:2px">${n?"●".repeat(Math.min(n,4)):"&nbsp;"}</span></button>`}).join("")}</div>
- <h2>${PD==today()?"Today":new Date(PD).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}</h2>
- ${tl.map(([t,i])=>todoRow(t,i)).join("")||'<p class="mut">Nothing planned for this day.</p>'}
- <h2>Add a lesson to this day</h2><div class="card"><select data-f="ps">${S.map(x=>`<option value="${x.id}" ${x.id==sid?"selected":""}>${x.n}</option>`).join("")}</select>
- <select id="pl" style="margin-top:8px" dir="auto">${sj.L.map(o=>`<option value="${o.id}" ${o.i==dl?"selected":""}>${o.i+1}. ${esc(o.n)}</option>`).join("")}</select>
- <select id="pk" style="margin:8px 0 12px"><option value="c">Cours</option><option value="e">Exercices</option></select><button class="on" data-act="add">Add to list</button></div>
- <h2>Suggested</h2>${items().slice(0,3).map(sug).join("")||'<p class="mut">No suggestions yet. Mark where class is on the Subjects tab.</p>'}
- <label class="mut">Minutes you can study per day (used for suggestions)</label><input type="number" min="15" step="15" data-f="min" value="${D.min}" style="margin-top:6px">`}
-
-function prog(){
- return `<div class="top"><h1>Progress</h1></div><div class="hero"><div><div style="color:#9AA6BA">Readiness, weighted by exam coefficient</div><div class="big">${ready()}%</div></div>${ring(ready(),"#7CF0C0",96,"#2A3A57")}</div>
- <h2>Subjects</h2>${act().map(s=>`<div class="card"><div class="row"><span style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:11px;background:${s.k};display:grid;place-items:center">${ic(s.id,20,"#fff")}</span><b>${s.n}</b></span><b style="font-size:20px">${sm(s)}%</b></div><span class="mut">Cours ${pct(mast(s,"c"),s.L.length)}%, Exercices ${pct(mast(s,"e"),s.L.length)}%</span><div class="bar"><i style="width:${sm(s)}%;background:${s.k}"></i></div></div>`).join("")}
- <h2>Week by week</h2>${chart()}
- <h2>Your data</h2><p class="mut">Everything is stored on this device. Export a backup before changing phones or clearing your browser.</p>
- <button data-act="exp">Export backup</button> <button data-act="imp">Import backup</button><input type="file" id="fi" accept=".json" hidden>`}
-
-function R(){const [p0,a]=location.hash.slice(2).split("/");
- $("#app").innerHTML=p0=="s"?subj(a):p0=="l"?les(a):p0=="subjects"?subs():p0=="plan"?plan():p0=="progress"?prog():home();
- const cur=p0=="s"||p0=="l"?"subjects":p0||"";document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.p==cur));scrollTo(0,0)}
-function R2(){const y=scrollY;R();scrollTo(0,y)}
-
-document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const d=b.dataset,a=d.act;
- if(a=="tog")D.off[d.id]=!D.off[d.id];
- else if(a=="at")D.at[d.id]=D.at[d.id]==+d.i?undefined:+d.i;
- else if(a=="mode")M=d.k;
- else if(a=="pd")PD=d.day;
- else if(a=="td"){const t=D.todo[+d.i],o=g(t.id);t.done=!t.done;o[t.k]=t.done?2:1;o[t.k+"d"]=t.done?today():"";o[t.k+"r"]=0}
- else if(a=="tx")D.todo.splice(+d.i,1);
- else if(a=="sg")addT(d.id,d.k,PD);
- else if(a=="add")addT($("#pl").value,$("#pk").value,PD);
- else if(a=="lt")addT(d.id,M,$("#pdl").value||today());
- else if(a=="st"||a=="ok"){const k=a=="ok"?d.k:M,v=a=="ok"?2:+d.v,o=g(d.id);o[k]=v;o[k+"d"]=v==2?today():"";o[k+"r"]=0}
- else if(a=="rv"){const o=g(d.id);o[d.k+"r"]=p(d.id,d.k+"r")+1}
- else if(a=="al"){const u=$("#lu").value.trim();if(!/^https?:\/\//i.test(u)){alert("Paste a full link starting with https://");return}g(d.id).links.push({u,t:$("#lt").value.trim()})}
- else if(a=="dl")g(d.id).links.splice(+d.i,1);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b){if(e.target.id=="bk")closeS();return}const d=b.dataset,a=d.act;
+ if(a=="open"){openS(lessonSheet(d.id));$("#toast").className="";return}
+ if(a=="pick"){openS(pickSheet());return}
+ if(a=="ps"){PK={s:d.id,q:""};$("#sh").innerHTML=pickSheet();return}
+ if(a=="lv"){D.lv[d.id]=+d.v;save();const y=$("#sh").scrollTop;$("#sh").innerHTML=lessonSheet(d.id);$("#sh").scrollTop=y;R2();return}
+ if(a=="plan"){addT(d.id,d.day);return}
+ if(a=="rmt"){D.todo=D.todo.filter(t=>t.done||t.id!=d.id);save();$("#sh").innerHTML=lessonSheet(d.id);R2();return}
+ if(a=="tg"){const t=D.todo[+d.i];t.done=t.done?0:1;save();R2();if(t.done)toast("Nice work.",t.id);return}
+ if(a=="mv")D.todo.forEach(t=>{if(!t.done&&t.day<today())t.day=today()});
+ else if(a=="clr")D.todo=D.todo.filter(t=>!(t.done&&t.day<today()));
  else if(a=="exp"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));l.download="biof-backup-"+today()+".json";l.click();return}
  else if(a=="imp"){$("#fi").click();return}
  save();R2()});
+document.addEventListener("input",e=>{if(e.target.id=="q"){PK.q=e.target.value;$("#pl").innerHTML=plist()}});
 document.addEventListener("change",e=>{const t=e.target;
- if(t.id=="fi"&&t.files[0]){const f=new FileReader();f.onload=()=>{try{const o=JSON.parse(f.result);if(typeof o!="object"||!o.L)throw 0;if(!confirm("Replace the data on this device with this backup?"))return;D=Object.assign({exam:"",min:120,off:{},at:{},L:{},todo:[]},o);save();R()}catch(x){alert("This file isn’t a valid backup.")}};f.readAsText(t.files[0]);return}
- const f=t.dataset.f;if(!f||f=="note")return;
- if(f=="ps"){PS=t.value;R2();return}
- if(f=="exam")D.exam=t.value;else if(f=="min")D.min=Math.max(15,+t.value||120);else if(f=="m")g(t.dataset.id)[M+"m"]=Math.max(5,+t.value||0);
- save();R2()});
-document.addEventListener("input",e=>{if(e.target.dataset.f=="note"){g(e.target.dataset.id).note=e.target.value;save()}});
-$("nav").innerHTML=[["","home","Home"],["plan","plan","Plan"],["subjects","subjects","Subjects"],["progress","progress","Progress"]].map(a=>`<a href="#/${a[0]}" data-p="${a[0]}">${ic(a[1],24)}${a[2]}</a>`).join("");
-addEventListener("hashchange",R);R();
+ if(t.id=="fi"&&t.files[0]){const f=new FileReader();f.onload=()=>{try{const o=JSON.parse(f.result);if(!o||typeof o.lv!="object"||!Array.isArray(o.todo))throw 0;if(!confirm("Replace the data on this device with this backup?"))return;
+  const lvs={};Object.keys(o.lv).forEach(k=>{if(LM[k])lvs[k]=Math.max(0,Math.min(4,+o.lv[k]||0))});
+  D={exam:/^\d{4}-\d\d-\d\d$/.test(o.exam)?o.exam:"",lv:lvs,todo:o.todo.filter(x=>x&&LM[x.id]&&/^\d{4}-\d\d-\d\d$/.test(x.day)).map(x=>({id:x.id,day:x.day,done:x.done?1:0}))};save();R(0);toast("Backup imported.")}catch(x){toast("That file isn’t a valid backup.")}};f.readAsText(t.files[0]);t.value="";return}
+ if(t.dataset.f=="exam"){D.exam=t.value;save();R2()}
+ if(t.dataset.f=="pd"&&t.value)addT(t.dataset.id,t.value)});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeS()});
+addEventListener("hashchange",()=>{closeS();R()});
+R();
 </script></body></html>
